@@ -20,7 +20,6 @@ export function Hero() {
 
   return (
     <section className="min-h-screen flex flex-col justify-center px-6 md:px-16 lg:px-32 relative overflow-hidden">
-      {/* Background ambient glow */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-[128px] pointer-events-none" />
 
@@ -32,26 +31,32 @@ export function Hero() {
       >
         <motion.div variants={itemVariants} className="mb-4">
           <span className="font-mono text-primary text-lg tracking-wider">
-            HELLO_WORLD
+            HELLO_WORLD — I'M
           </span>
         </motion.div>
-        
+
         <motion.h1
           variants={itemVariants}
           className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6"
         >
-          I engineer <br />
+          Kinshuk <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">
-            electric
-          </span>{" "}
-          experiences.
+            Srivastava
+          </span>
         </motion.h1>
 
         <motion.p
           variants={itemVariants}
-          className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-2xl leading-relaxed"
+          className="text-xl md:text-2xl text-muted-foreground mb-4 max-w-2xl leading-relaxed"
         >
-          Full Stack Developer & Designer crafting bold, high-performance interfaces that refuse to be ignored.
+          Software Developer — Java, DSA, Blockchain & Full-Stack
+        </motion.p>
+
+        <motion.p
+          variants={itemVariants}
+          className="text-base md:text-lg text-muted-foreground/70 mb-12 max-w-2xl leading-relaxed"
+        >
+          CS professional from Gurugram building systems that solve real problems — from decentralized data vaults to ML-powered pipelines.
         </motion.p>
 
         <motion.div variants={itemVariants} className="flex gap-6">

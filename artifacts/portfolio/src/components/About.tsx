@@ -1,8 +1,15 @@
 import { motion } from "framer-motion";
 
 const skills = [
-  "React", "TypeScript", "Node.js", "Next.js", "PostgreSQL",
-  "Tailwind CSS", "Framer Motion", "GraphQL", "Python", "AWS"
+  "Java", "C", "C++", "Python", "SQL", "Git / GitHub",
+  "DSA", "OOP", "OS", "DBMS", "Blockchain",
+  "Machine Learning", "Scikit-learn", "Data Analysis",
+  "Graphic Design", "Adobe Photoshop", "Video Editing",
+];
+
+const softSkills = [
+  "Leadership", "Team Management", "Public Speaking",
+  "Problem Solving", "Communication", "Event Management",
 ];
 
 export function About() {
@@ -23,24 +30,44 @@ export function About() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
           <div>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              I don't just write code; I design systems that feel alive. My background in both engineering and design allows me to bridge the gap between technical complexity and sensory experience.
+              I'm a results-driven Computer Science professional currently pursuing my MCA at Amity University Online, with a BCA from Maharshi Dayanand University. My foundation is built on Java, Data Structures & Algorithms, and core CS concepts.
+            </p>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+              I've dived deep into blockchain technology — leading a team that earned the Best Paper Award at RISEM-2022 for research on decentralized systems. I've also completed certified training in Machine Learning and Data Science through IIT Roorkee.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              When I'm not building high-performance web applications, I'm experimenting with generative art, studying typography, or optimizing rendering performance.
+              Beyond code, I've tutored 50+ students at Chegg India, organized large-scale tech events, and produced educational DSA video content — because the best engineers also know how to communicate and lead.
             </p>
           </div>
 
           <div>
-            <h3 className="text-xl font-mono text-primary mb-6">TECHNOLOGY_STACK</h3>
-            <div className="flex flex-wrap gap-3">
+            <h3 className="text-xl font-mono text-primary mb-6">TECHNICAL_SKILLS</h3>
+            <div className="flex flex-wrap gap-3 mb-10">
               {skills.map((skill, index) => (
                 <motion.span
                   key={skill}
                   initial={{ opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.05, type: "spring" }}
+                  transition={{ delay: index * 0.04, type: "spring" }}
                   className="px-4 py-2 border border-border text-foreground font-mono text-sm hover:border-primary hover:text-primary transition-colors"
+                  data-interactive="true"
+                >
+                  {skill}
+                </motion.span>
+              ))}
+            </div>
+
+            <h3 className="text-xl font-mono text-primary mb-4">SOFT_SKILLS</h3>
+            <div className="flex flex-wrap gap-3">
+              {softSkills.map((skill, index) => (
+                <motion.span
+                  key={skill}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05, type: "spring" }}
+                  className="px-4 py-2 border border-border/50 text-muted-foreground font-mono text-sm hover:border-primary/50 hover:text-primary/80 transition-colors"
                   data-interactive="true"
                 >
                   {skill}

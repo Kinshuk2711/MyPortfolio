@@ -22,7 +22,7 @@ function Portfolio() {
       <nav className="fixed top-0 left-0 w-full z-40 p-6 mix-blend-difference">
         <div className="flex justify-between items-center max-w-7xl mx-auto">
           <div className="font-mono text-primary font-bold text-xl tracking-tighter">
-            DEV://CORE
+            KS://DEV
           </div>
           <div className="hidden md:flex gap-8 font-mono text-sm">
             <a href="#about" className="hover:text-primary transition-colors" data-interactive="true">01. About</a>
