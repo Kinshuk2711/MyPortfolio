@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Download } from "lucide-react";
 
 export function Hero() {
   const containerVariants = {
@@ -59,7 +60,7 @@ export function Hero() {
           CS professional from Gurugram building systems that solve real problems — from decentralized data vaults to ML-powered pipelines.
         </motion.p>
 
-        <motion.div variants={itemVariants} className="flex gap-6">
+        <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
           <a
             href="#projects"
             data-testid="link-projects"
@@ -75,6 +76,16 @@ export function Hero() {
             data-interactive="true"
           >
             Get In Touch
+          </a>
+          <a
+            href="/Kinshuk_Srivastava_Resume.pdf"
+            download="Kinshuk_Srivastava_Resume.pdf"
+            data-testid="button-download-resume"
+            className="px-8 py-4 bg-transparent border border-foreground/30 text-foreground/70 font-semibold rounded-none tracking-wide uppercase hover:border-primary hover:text-primary transition-colors flex items-center gap-2"
+            data-interactive="true"
+          >
+            <Download size={16} />
+            Resume
           </a>
         </motion.div>
       </motion.div>
