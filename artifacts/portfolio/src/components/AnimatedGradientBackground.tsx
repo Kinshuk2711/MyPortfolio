@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 export function AnimatedGradientBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number | undefined>(undefined);
   const timeRef = useRef(0);
 
   useEffect(() => {
