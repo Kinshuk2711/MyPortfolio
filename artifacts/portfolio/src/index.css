@@ -114,3 +114,11 @@
     scroll-behavior: smooth;
   }
 }
+
+@media (pointer: coarse) {
+  @layer base {
+    * {
+      cursor: auto;
+    }
+  }
+}

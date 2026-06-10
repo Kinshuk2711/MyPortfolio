@@ -167,7 +167,7 @@ export function Experience() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1, duration: 0.5 }}
-                className="border-l-2 border-primary/30 pl-6 hover:border-primary transition-colors"
+                className="border-l-2 border-primary/30 pl-6 hover:border-primary hover:backdrop-blur-sm hover:bg-white/5 hover:shadow-lg hover:shadow-white/10 transition-all duration-300 rounded-r-lg p-4 -ml-4"
               >
                 <h4 className="text-base font-bold text-foreground mb-2">{ach.title}</h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">{ach.detail}</p>

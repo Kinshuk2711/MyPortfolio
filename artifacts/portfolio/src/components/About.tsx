@@ -50,7 +50,7 @@ export function About() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.04, type: "spring" }}
-                  className="px-4 py-2 border border-border text-foreground font-mono text-sm hover:border-primary hover:text-primary transition-colors"
+                  className="px-4 py-2 backdrop-blur-sm bg-white/10 border border-white/20 text-foreground font-mono text-sm hover:bg-white/20 hover:shadow-lg hover:shadow-white/20 transition-all duration-300 rounded-md"
                   data-interactive="true"
                 >
                   {skill}
@@ -67,7 +67,7 @@ export function About() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05, type: "spring" }}
-                  className="px-4 py-2 border border-border/50 text-muted-foreground font-mono text-sm hover:border-primary/50 hover:text-primary/80 transition-colors"
+                  className="px-4 py-2 backdrop-blur-sm bg-white/5 border border-white/10 text-muted-foreground font-mono text-sm hover:bg-white/15 hover:shadow-lg hover:shadow-white/10 transition-all duration-300 rounded-md"
                   data-interactive="true"
                 >
                   {skill}

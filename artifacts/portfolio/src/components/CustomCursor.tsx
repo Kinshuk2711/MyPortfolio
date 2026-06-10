@@ -3,7 +3,8 @@ import { motion, useSpring, useMotionValue } from "framer-motion";
 
 export function CustomCursor() {
   const [isHovered, setIsHovered] = useState(false);
-  
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
   
@@ -32,18 +33,36 @@ export function CustomCursor() {
       }
     };
 
+
+    const detectTouch = () => {
+      try {
+        const hasTouch = typeof window !== "undefined" && (
+          'ontouchstart' in window || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+        );
+        setIsTouchDevice(Boolean(hasTouch));
+      } catch (e) {
+        setIsTouchDevice(false);
+      }
+    };
+
+    detectTouch();
+    window.addEventListener('touchstart', detectTouch, { passive: true });
+
     window.addEventListener("mousemove", moveCursor);
     window.addEventListener("mouseover", handleMouseOver);
 
     return () => {
       window.removeEventListener("mousemove", moveCursor);
       window.removeEventListener("mouseover", handleMouseOver);
+      window.removeEventListener('touchstart', detectTouch as any);
     };
   }, [cursorX, cursorY]);
 
+  if (isTouchDevice) return null;
+
   return (
     <motion.div
-      className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-50 flex items-center justify-center mix-blend-difference"
+      className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-[70] flex items-center justify-center mix-blend-difference"
       style={{
         x: cursorXSpring,
         y: cursorYSpring,

@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github, Award } from "lucide-react";
+import { BlockchainGraph } from "./BlockchainGraph";
+import { DSABarChart } from "./DSABarChart";
 
 const projects = [
   {
@@ -49,19 +51,24 @@ export function Projects() {
               className={`flex flex-col ${idx % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"} gap-8 md:gap-16 items-center group`}
             >
               {/* Project Visual */}
-              <div
-                className="w-full md:w-3/5 aspect-video bg-secondary border border-border relative overflow-hidden transition-all duration-500 group-hover:border-primary/50"
-                data-interactive="true"
-              >
-                <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500" />
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-8">
-                  <span className="font-mono text-4xl font-bold text-primary/40 group-hover:text-primary/60 transition-colors">
-                    {project.title.slice(0, 2).toUpperCase()}
-                  </span>
-                  <span className="font-mono text-sm text-muted-foreground group-hover:text-primary transition-colors text-center">
-                    {project.subtitle}
-                  </span>
-                </div>
+              <div className="w-full md:w-3/5 aspect-video" data-interactive="true">
+                {project.title === "eVault" ? (
+                  <BlockchainGraph />
+                ) : project.title === "DSA Video Series" ? (
+                  <DSABarChart />
+                ) : (
+                  <div className="w-full h-full backdrop-blur-md bg-white/5 border border-white/10 relative overflow-hidden transition-all duration-500 group-hover:border-primary/50 rounded-lg">
+                    <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500" />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-8">
+                      <span className="font-mono text-4xl font-bold text-primary/40 group-hover:text-primary/60 transition-colors">
+                        {project.title.slice(0, 2).toUpperCase()}
+                      </span>
+                      <span className="font-mono text-sm text-muted-foreground group-hover:text-primary transition-colors text-center">
+                        {project.subtitle}
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Project Info */}
@@ -80,7 +87,7 @@ export function Projects() {
                   </div>
                 )}
 
-                <div className="bg-card border border-border p-6 mb-6 z-10 shadow-xl relative">
+                <div className="backdrop-blur-md bg-white/10 border border-white/20 p-6 mb-6 z-10 shadow-xl relative rounded-lg">
                   <p className="text-muted-foreground text-sm leading-relaxed">{project.description}</p>
                 </div>
 

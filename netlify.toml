@@ -1,0 +1,19 @@
+[build]
+# Build command - runs from root
+command = "pnpm install && pnpm build"
+
+# Directory to publish
+publish = "artifacts/portfolio/dist/public"
+
+# Node version
+node_version = "20"
+
+[build.environment]
+# Use pnpm
+NODE_VERSION = "20"
+
+[[redirects]]
+# SPA fallback
+from = "/*"
+to = "/index.html"
+status = 200
